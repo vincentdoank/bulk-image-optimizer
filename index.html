@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Bulk Image Optimizer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#2b3b55;--text:#edf3ff;--muted:#91a1b9;--blue:#79aaff;--purple:#a18cff;--green:#62d6a5;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 10% -10%,#1b3153 0,transparent 60%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:26px 22px 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#101827;font-size:23px;font-weight:900}.brand h1{font-size:20px;margin:0;letter-spacing:-.5px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.privacy{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#152238,#111b2c);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 16px 48px #0002}.head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.head h2{font-size:14px;margin:0}.head small{color:var(--muted);font-size:11px}.body{padding:17px}.drop{border:1.5px dashed #496184;background:#0d1728;border-radius:14px;padding:27px 16px;text-align:center;transition:.2s}.drop.drag{border-color:var(--blue);background:#172a47}.drop .symbol{font-size:28px;margin-bottom:6px}.drop strong{display:block;font-size:14px}.drop p{color:var(--muted);font-size:12px;margin:5px 0 13px}.btn{border:1px solid var(--line);background:#1c2b43;color:var(--text);padding:9px 13px;border-radius:9px;font-size:12px;font-weight:650}.btn:hover{filter:brightness(1.15)}.btn.primary{background:linear-gradient(135deg,var(--blue),var(--purple));color:#101827;border:0}.btn.danger{color:#ffaaaa}.btn:disabled{opacity:.4;cursor:not-allowed}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar .left,.toolbar .right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.count{font-size:12px;color:var(--muted)}.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.file{background:#0e1829;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.thumb{height:145px;background:repeating-conic-gradient(#18253a 0% 25%,#101a2a 0% 50%) 50%/18px 18px;display:grid;place-items:center;overflow:hidden}.thumb img{max-width:100%;max-height:100%;object-fit:contain}.file-info{padding:10px}.filename{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:10px;color:var(--muted);margin-top:3px}.file-actions{display:flex;gap:6px;margin-top:9px}.file-actions button{flex:1;padding:7px 5px;font-size:10px;min-width:0}.empty{text-align:center;padding:42px 10px;color:var(--muted);font-size:12px}.live-preview{background:#0c1627;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:18px}.preview-stage{height:190px;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:repeating-conic-gradient(#1b2940 0% 25%,#111d30 0% 50%) 50%/18px 18px}.preview-stage canvas{max-width:100%;max-height:100%;object-fit:contain}.preview-empty{color:var(--muted);font-size:11px;text-align:center;padding:16px}.preview-caption{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--muted);font-size:10px}.preview-caption strong{color:#dce7f8;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.action-stack{display:grid;gap:8px;margin-top:15px}.action-stack .btn{width:100%}.preview-hint{font-size:10px;color:var(--muted);margin-top:7px}
+.field{margin-bottom:17px}.field:last-child{margin-bottom:0}.labelrow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}.labelrow label,.field>label{font-size:12px;font-weight:650;color:#dce7f8}.value{font-size:11px;color:var(--blue);font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--blue)}input[type=number],select{width:100%;background:#0c1627;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;outline:none}input:focus,select:focus{border-color:var(--blue)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.section{font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:#8da2c3;font-weight:800;margin:21px 0 12px}.section:first-child{margin-top:0}.toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:#dce7f8}.toggle input{accent-color:var(--blue)}.presetrow{display:flex;gap:6px;flex-wrap:wrap}.presetrow button{flex:1}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.stat{background:#0c1627;border:1px solid var(--line);border-radius:10px;padding:9px}.stat span{display:block;color:var(--muted);font-size:10px}.stat b{font-size:15px;font-variant-numeric:tabular-nums}.progress{height:6px;background:#263650;border-radius:9px;overflow:hidden;margin-top:12px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .2s}.status{font-size:11px;color:var(--muted);min-height:16px;margin-top:9px}.footer{display:flex;justify-content:space-between;gap:10px;margin-top:20px;color:#71829e;font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.settings{order:-1}.files{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+@media(max-width:480px){.app{padding:17px 11px 28px}.privacy{display:none}.body{padding:13px}.files{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:115px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">◩</div><div><h1>Bulk Image Optimizer</h1><p>Edit, resize and convert multiple images at once</p></div></div><div class="privacy">100% BROWSER-BASED · NO UPLOADS</div></header>
+<main class="layout">
+<section class="panel">
+ <div class="head"><h2>Image queue</h2><small id="queueLabel">0 images loaded</small></div>
+ <div class="body">
+  <div class="drop" id="drop">
+   <div class="symbol">▧</div><strong>Drop images here</strong><p>or browse from your device · PNG, JPG, WebP, GIF, BMP</p>
+   <button class="btn primary" id="browse">Choose images</button>
+   <input id="files" type="file" accept="image/*" multiple hidden>
+  </div>
+  <div class="toolbar"><div class="left"><span class="count" id="selectionCount">No images selected</span><button class="btn" id="selectAll">Select all</button><button class="btn danger" id="clear">Clear queue</button></div></div>
+  <div class="files" id="fileList"><div class="empty" style="grid-column:1/-1">Your images will appear here. Add multiple images to start.</div></div>
+  <div class="progress"><div id="progressBar"></div></div><div class="status" id="mainStatus" aria-live="polite">Ready. All processing happens locally in your browser.</div>
+ </div>
+</section>
+<aside class="panel settings">
+ <div class="head"><h2>Batch settings</h2><small>APPLIES TO SELECTED</small></div>
+ <div class="body">
+  <div class="live-preview">
+   <div class="labelrow"><label>Live preview</label><span class="value">ONE IMAGE</span></div>
+   <div class="preview-stage" id="previewStage"><div class="preview-empty" id="previewEmpty">Add images and select one to preview your adjustments.</div><canvas id="livePreview" hidden></canvas></div>
+   <div class="preview-caption"><strong id="previewName">No image selected</strong><span id="previewDimensions">—</span></div>
+   <div class="preview-hint">Preview updates as you adjust settings. Only one image is rendered here to keep batch editing responsive.</div>
+  </div>
+  <div class="section">Image adjustments</div>
+  <div class="field"><div class="labelrow"><label for="brightness">Brightness</label><span class="value" id="brightnessVal">100%</span></div><input id="brightness" type="range" min="0" max="200" value="100"></div>
+  <div class="field"><div class="labelrow"><label for="contrast">Contrast</label><span class="value" id="contrastVal">100%</span></div><input id="contrast" type="range" min="0" max="200" value="100"></div>
+  <div class="field"><div class="labelrow"><label for="saturation">Saturation</label><span class="value" id="saturationVal">100%</span></div><input id="saturation" type="range" min="0" max="200" value="100"></div>
+  <div class="field"><div class="labelrow"><label for="hue">Hue rotation</label><span class="value" id="hueVal">0°</span></div><input id="hue" type="range" min="-180" max="180" value="0"></div>
+  <div class="field"><div class="labelrow"><label for="blur">Blur</label><span class="value" id="blurVal">0 px</span></div><input id="blur" type="range" min="0" max="10" step=".5" value="0"></div>
+  <div class="presetrow"><button class="btn" data-preset="reset">Reset</button><button class="btn" data-preset="vivid">Vivid</button><button class="btn" data-preset="muted">Muted</button><button class="btn" data-preset="mono">B&W</button></div>
+  <div class="section">Resize</div>
+  <div class="field"><div class="labelrow"><label for="scale">Resize percentage</label><span class="value" id="scaleVal">100%</span></div><input id="scale" type="range" min="10" max="200" step="5" value="100"></div>
+  <div class="grid2">
+   <div class="field"><label for="maxWidth">Max width (px)</label><input type="number" id="maxWidth" min="1" placeholder="No limit"></div>
+   <div class="field"><label for="maxHeight">Max height (px)</label><input type="number" id="maxHeight" min="1" placeholder="No limit"></div>
+  </div>
+  <label class="toggle"><input type="checkbox" id="keepRatio" checked> Keep aspect ratio</label>
+  <div class="section">Output format</div>
+  <div class="field"><label for="format">Convert to</label><select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp" selected>WebP</option></select></div>
+  <div class="field"><div class="labelrow"><label for="quality">Output quality</label><span class="value" id="qualityVal">90%</span></div><input id="quality" type="range" min="10" max="100" value="90"></div>
+  <label class="toggle"><input type="checkbox" id="preserveName" checked> Add output suffix to filename</label>
+  <div class="stats"><div class="stat"><span>Selected images</span><b id="statCount">0</b></div><div class="stat"><span>Estimated output</span><b id="statSize">—</b></div></div>
+  <div class="action-stack">
+   <button class="btn primary" id="process">Process selected images</button>
+   <button class="btn" id="downloadZip" disabled>↓ Download ZIP</button>
+  </div>
+  <div class="status" id="settingsStatus">Tip: transparent areas are preserved in PNG and WebP. JPEG uses a white background.</div>
+ </div>
+</aside>
+</main>
+<footer class="footer"><span>BULK IMAGE OPTIMIZER · LOCAL IMAGE PROCESSING</span><span>Designed &amp; developed by Vincent</span></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const state={items:[],selected:new Set(),results:new Map(),urls:new Map(),gray:0};
+ const sliders=['brightness','contrast','saturation','hue','blur','scale','quality'];
+ const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'};
+ const fmtBytes=n=>{if(!Number.isFinite(n))return '—';if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB'};
+ function settings(){return {brightness:+$('brightness').value,contrast:+$('contrast').value,saturation:+$('saturation').value,hue:+$('hue').value,blur:+$('blur').value,gray:state.gray,scale:+$('scale').value,maxW:parseInt($('maxWidth').value)||0,maxH:parseInt($('maxHeight').value)||0,keep:$('keepRatio').checked,format:$('format').value,quality:+$('quality').value/100,suffix:$('preserveName').checked}}
+ function updateLabels(){for(const id of sliders){const v=$(id).value;$(id+'Val').textContent=id==='hue'?v+'°':id==='blur'?v+' px':v+'%'}$('selectionCount').textContent=state.selected.size?state.selected.size+' selected':'No images selected';$('statCount').textContent=state.selected.size}
+ function selectedItems(){return state.items.filter(x=>state.selected.has(x.id))}
+ function render(){
+  updateLabels();$('queueLabel').textContent=state.items.length+' image'+(state.items.length===1?'':'s')+' loaded';
+  if(!state.items.length){$('fileList').innerHTML='<div class="empty" style="grid-column:1/-1">Your images will appear here. Add multiple images to start.</div>'}
+  else $('fileList').innerHTML=state.items.map(x=>`<article class="file" data-id="${x.id}"><div class="thumb"><img src="${x.url}" alt=""></div><div class="file-info"><div class="filename" title="${escapeHtml(x.file.name)}">${escapeHtml(x.file.name)}</div><div class="meta">${x.width} × ${x.height} · ${fmtBytes(x.file.size)}</div><div class="file-actions"><button class="btn toggleSel" data-id="${x.id}">${state.selected.has(x.id)?'✓ Selected':'Select'}</button><button class="btn downloadOne" data-id="${x.id}" ${state.results.has(x.id)?"":"disabled"}>Download</button><button class="btn remove" data-id="${x.id}">×</button></div><div class="meta resultMeta">${state.results.has(x.id)?'Processed · '+fmtBytes(state.results.get(x.id).blob.size):'Not processed'}</div></div></article>`).join('');
+  $('downloadZip').disabled=state.results.size===0;$('statSize').textContent=state.results.size?fmtBytes([...state.results.values()].reduce((a,b)=>a+b.blob.size,0)):'—';
+  updateLivePreview();
+ }
+
+ let previewFrame = 0;
+ function previewItem(){
+  const chosen=selectedItems();
+  return chosen[0] || state.items[0] || null;
+ }
+ function previewDimensions(item,s){
+  let w=item.width*s.scale/100,h=item.height*s.scale/100;
+  if(s.maxW||s.maxH){
+   if(s.keep){
+    let factor=1;
+    if(s.maxW)factor=Math.min(factor,s.maxW/w);
+    if(s.maxH)factor=Math.min(factor,s.maxH/h);
+    w*=factor;h*=factor;
+   }else{w=s.maxW||w;h=s.maxH||h}
+  }
+  return {w:Math.max(1,Math.round(w)),h:Math.max(1,Math.round(h))};
+ }
+ function updateLivePreview(){
+  cancelAnimationFrame(previewFrame);
+  previewFrame=requestAnimationFrame(()=>{
+   const item=previewItem(), canvas=$('livePreview'), empty=$('previewEmpty');
+   if(!item){
+    canvas.hidden=true;empty.hidden=false;
+    $('previewName').textContent='No image selected';
+    $('previewDimensions').textContent='—';
+    return;
+   }
+   const s=settings(), dims=previewDimensions(item,s);
+   const scale=Math.min(1,720/Math.max(dims.w,dims.h));
+   const w=Math.max(1,Math.round(dims.w*scale)),h=Math.max(1,Math.round(dims.h*scale));
+   canvas.width=w;canvas.height=h;
+   const ctx=canvas.getContext('2d');
+   ctx.clearRect(0,0,w,h);
+   if(s.format==='image/jpeg'){
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+   }
+   const filterBlur=s.blur*scale;
+   ctx.filter=`brightness(${s.brightness}%) contrast(${s.contrast}%) saturate(${s.saturation}%) hue-rotate(${s.hue}deg) grayscale(${s.gray||0}%) blur(${filterBlur}px)`;
+   ctx.drawImage(item.img,0,0,w,h);
+   ctx.filter='none';
+   canvas.hidden=false;empty.hidden=true;
+   $('previewName').textContent=item.file.name;
+   $('previewDimensions').textContent=`${dims.w} × ${dims.h}`;
+  });
+ }
+ function invalidateResults(){
+  if(state.results.size){
+   state.results.clear();
+   $('mainStatus').textContent='Settings changed. Process the selected images again to create updated downloads.';
+   render();
+  }
+  updateLivePreview();
+ }
+
+ function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ async function addFiles(files){
+  for(const file of [...files]){
+   if(!file.type.startsWith('image/'))continue;
+   try{const url=URL.createObjectURL(file),img=await loadImage(url);const id=crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());state.items.push({id,file,url,img,width:img.naturalWidth,height:img.naturalHeight});state.selected.add(id)}
+   catch(e){console.warn('Could not read image',file.name,e)}
+  }
+  state.results.clear();render();$('mainStatus').textContent='Loaded '+state.items.length+' image(s). Select images and process when ready.';
+ }
+ function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
+ function remove(id){const item=state.items.find(x=>x.id===id);if(item)URL.revokeObjectURL(item.url);state.items=state.items.filter(x=>x.id!==id);state.selected.delete(id);state.results.delete(id);render()}
+ async function processItem(item,s){
+  const img=item.img || await loadImage(item.url);let w=img.naturalWidth*s.scale/100,h=img.naturalHeight*s.scale/100;
+  if(s.maxW||s.maxH){let factor=1;if(s.keep){if(s.maxW)factor=Math.min(factor,s.maxW/w);if(s.maxH)factor=Math.min(factor,s.maxH/h)}else{w=s.maxW||w;h=s.maxH||h}if(s.keep){w*=factor;h*=factor}}
+  w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
+  const isJpeg=s.format==='image/jpeg';if(isJpeg){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
+  ctx.filter=`brightness(${s.brightness}%) contrast(${s.contrast}%) saturate(${s.saturation}%) hue-rotate(${s.hue}deg) grayscale(${s.gray||0}%) blur(${s.blur}px)`;
+  ctx.drawImage(img,0,0,w,h);ctx.filter='none';
+  let blob=await new Promise(resolve=>canvas.toBlob(resolve,s.format,s.quality));
+  if(!blob)throw new Error('This output format is not supported by the browser');
+  let base=item.file.name.replace(/\.[^.]+$/,'');let filename=s.suffix?base+'_optimized.'+ext[s.format]:base+'.'+ext[s.format];
+  return {blob,filename,width:w,height:h};
+ }
+ async function processAll(){
+  const items=selectedItems();if(!items.length){$('mainStatus').textContent='Choose at least one image first.';return}
+  const s=settings();$('process').disabled=true;$('mainStatus').textContent='Processing images…';$('progressBar').style.width='0%';state.results.clear();render();
+  let done=0,errors=0;
+  for(const item of items){try{const result=await processItem(item,s);state.results.set(item.id,result)}catch(e){errors++;console.error(e)}done++;$('progressBar').style.width=(done/items.length*100)+'%';$('mainStatus').textContent=`Processed ${done} of ${items.length}${errors?' · '+errors+' failed':''}`;render()}
+  $('process').disabled=false;$('mainStatus').textContent=`Finished: ${done-errors} image(s) processed${errors?', '+errors+' failed':''}.`;
+ }
+ $('browse').onclick=()=>$('files').click();$('files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+ const drop=$('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+ $('fileList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;if(b.classList.contains('toggleSel')){state.selected.has(id)?state.selected.delete(id):state.selected.add(id);render()}if(b.classList.contains('remove'))remove(id)});
+ $('selectAll').onclick=()=>{if(state.selected.size===state.items.length)state.selected.clear();else state.items.forEach(x=>state.selected.add(x.id));render()};
+ $('clear').onclick=()=>{state.items.forEach(x=>URL.revokeObjectURL(x.url));state.items=[];state.selected.clear();state.results.clear();$('progressBar').style.width='0%';render();$('mainStatus').textContent='Queue cleared.'};
+ $('process').onclick=processAll;
+ const settingIds=[...sliders,'maxWidth','maxHeight','keepRatio','format','preserveName'];
+ settingIds.forEach(id=>{
+  const el=$(id);
+  el.addEventListener('input',()=>{if(id!=='format'&&id!=='preserveName')state.gray=0;updateLabels();invalidateResults()});
+  el.addEventListener('change',()=>{updateLabels();invalidateResults()});
+ });
+ $('downloadZip').onclick=async()=>{if(!state.results.size)return;if(!window.JSZip){$('mainStatus').textContent='ZIP library unavailable. Download individual images after processing.';return}const zip=new JSZip();for(const r of state.results.values())zip.file(r.filename,r.blob);$('downloadZip').disabled=true;$('mainStatus').textContent='Preparing ZIP…';const blob=await zip.generateAsync({type:'blob'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='optimized-images.zip';a.click();URL.revokeObjectURL(url);$('downloadZip').disabled=false;$('mainStatus').textContent='ZIP download started.'};
+ $('fileList').addEventListener('click',e=>{const card=e.target.closest('.file');if(!card)return;const id=card.dataset.id;if(e.target.classList.contains('downloadOne')){const r=state.results.get(id);if(r){const u=URL.createObjectURL(r.blob);const a=document.createElement('a');a.href=u;a.download=r.filename;a.click();URL.revokeObjectURL(u)}}});
+ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=b.dataset.preset;state.gray=p==='mono'?100:0;const v={reset:[100,100,100,0,0],vivid:[105,115,145,0,0],muted:[105,90,65,0,0],mono:[100,110,0,0,0] }[p];['brightness','contrast','saturation','hue','blur'].forEach((id,i)=>$(id).value=v[i]);updateLabels();invalidateResults()});
+ render();
+})();
+</script>
+</body>
+</html>
